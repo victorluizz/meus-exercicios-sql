@@ -164,3 +164,72 @@ FROM buildings AS b
 LEFT JOIN employees AS e 
     ON b.building_name = e.building
 WHERE e.building IS NULL;
+
+--Exercícios 9
+-- Liste todos os filmes e suas vendas combinadas em milhões de dólares 
+SELECT m.title, (b.domestic_sales + b.international_sales) / 1000000 as vendas_totais
+FROM movies as m
+INNER JOIN boxoffice as b
+    ON m.id = b.movie_id;
+
+-- Liste todos os filmes e suas classificações em porcentagem
+SELECT m.title, (b.rating * 10) as percentual_critica
+FROM movies as m
+INNER JOIN boxoffice as b 
+    ON m.id = b.movie_id;
+
+-- Liste todos os filmes que foram lançados em ano par
+SELECT title
+FROM movies
+WHERE year % 2 = 0;
+
+-- Exercícios 10
+-- Encontre o maior tempo que um funcionário esteve no estúdio 
+SELECT name, MAX(years_employed) AS tempo_maximo
+FROM employees;
+
+
+-- Para cada função, encontre o número médio de anos empregados pelos funcionários nessa função 
+SELECT role, AVG(years_employed) AS tempo_medio
+FROM employees
+GROUP BY role;
+
+-- Encontre o número total de anos de funcionários trabalhados em cada prédio 
+SELECT building, SUM(years_employed) as tempo_trabalhado
+FROM employees
+GROUP BY building;
+
+
+-- Exercícios 11
+-- Encontre o número de artistas no estúdio (sem uma cláusula HAVING) 
+SELECT COUNT(role) AS total_de_artistas
+FROM employees
+WHERE role == 'Artist';
+
+-- Encontre o número de funcionários de cada função no estúdio 
+SELECT role, COUNT(role) as total_funcionarios_por_funcao
+FROM employees
+GROUP BY role;
+
+-- Encontre o número total de anos empregados por todos os Engenheiros
+SELECT role, SUM(years_employed)
+FROM employees
+GROUP BY role
+WHERE role = 'Engineer';
+
+SELECT role, SUM(years_employed)
+FROM employees
+WHERE role = 'Engineer';
+
+-- Exercícios 12
+-- Encontre o número de filmes que cada diretor dirigiu 
+SELECT m.director, COUNT(m.director) as total_filmes_dirigidos
+FROM movies AS m
+GROUP BY m.director;
+
+-- Encontre o total de vendas nacionais e internacionais que podem ser atribuídas a cada diretor
+SELECT director, SUM(b.domestic_sales + b.international_sales) AS total_vendas
+FROM movies AS m
+INNER JOIN boxoffice AS b 
+ON m.id = b.movie_id
+GROUP BY m.director;
